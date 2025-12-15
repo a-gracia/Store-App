@@ -1,0 +1,14 @@
+<p><%= link_to "Back", products_path %></p>
+
+<section class="product">
+    <%= image_tag @product.featured_image if @product.featured_image.attached? %>
+    <section class="product-info">
+        <h1><%= @product.name %></h1>
+        <%= render "inventory", product: @product %>
+        <%= @product.description %>
+
+        <%= link_to "Edit", edit_product_path(@product) if authenticated? %>
+        <%= button_to "Delete", @product, method: :delete, data: { turbo_confirm: "Are you sure?" } if authenticated? %>
+    </section>
+</section>
+
